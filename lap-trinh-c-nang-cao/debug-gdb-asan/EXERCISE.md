@@ -33,9 +33,11 @@ quit
 ## Đọc báo cáo ASan và UBSan
 
 ```sh
-gcc -std=c17 -g -O0 -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer vuot-bien.c -o vuot-bien
+gcc -std=c17 -g -O0 -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -no-pie vuot-bien.c -o vuot-bien
 ./vuot-bien
 ```
+
+Lệnh ASan dùng `-no-pie` để tránh lỗi khởi động đã gặp trong môi trường Debian dùng để kiểm tra lab.
 
 ASan dự kiến báo `stack-buffer-overflow` khi `diem_tai(3)` đọc quá mảng ba phần tử. Tìm dòng báo loại lỗi và hai khung đầu `diem_tai`, `main`. Đổi chỉ số thành 2, biên dịch lại với ASan và kiểm tra kết quả 9.
 
